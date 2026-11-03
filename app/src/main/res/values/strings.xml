@@ -21,6 +21,8 @@
     <string name="processing_failed_detail">处理文件失败：%1$s</string>
     <string name="file_not_exist">APK 临时副本已不存在，请回到微信重新打开该文件</string>
     <string name="grant_install_permission">请在设置中允许“安装未知应用”，返回后会自动继续</string>
+    <!-- 诊断用：把来源 Intent 的 MIME 类型回显出来，用于确认微信到底发了什么类型 -->
+    <string name="source_type_suffix">（来源类型: %1$s）</string>
     <string name="install_permission_not_granted">未授予安装权限，点击“安装”可以再试一次</string>
     <string name="install_settings_page_missing">系统里没有“安装未知应用”设置页，请手动到设置中开启后重试</string>
     <string name="handled_to_installer">已交给系统安装器，安装完成前不要清除本应用数据</string>

@@ -28,6 +28,13 @@ android {
     }
 }
 
+// AndroidManifestFilterTest 会在运行时读取 AndroidManifest.xml 校验 intent-filter。
+// Gradle 默认不知道这份文件是测试输入，会把 testDebugUnitTest 判成 UP-TO-DATE 跳过，
+// 导致改了 manifest 却看不到守卫变红（假绿）。这里显式登记为输入。
+tasks.withType(Test).configureEach {
+    inputs.file("$projectDir/src/main/AndroidManifest.xml")
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'

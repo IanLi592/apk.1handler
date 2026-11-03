@@ -27,6 +27,8 @@ public class MainActivity extends AppCompatActivity {
     /** 副本只在启动时清理超过 1 小时的历史残留，不碰本次刚交给安装器的文件。 */
     private static final long STALE_COPY_MILLIS = 60 * 60 * 1000L;
     private static final String FALLBACK_APK_NAME = "incoming.apk";
+    /** 诊断开关：把来源 Intent 的 MIME 回显在状态行，用来确认微信实际发出的类型。查清后可关掉。 */
+    private static final boolean SHOW_SOURCE_TYPE = true;
 
     private TextView tvFileName;
     private TextView tvStatus;
@@ -92,7 +94,8 @@ public class MainActivity extends AppCompatActivity {
         String fileName = FileUtils.getFileNameFromUri(this, uri);
         try {
             if (!FileUtils.looksLikeApk(fileName, mimeType)) {
-                finishFailure(generation, getString(R.string.not_apk_file, displayNameOrUnknown(fileName)));
+                finishFailure(generation, getString(R.string.not_apk_file, displayNameOrUnknown(fileName))
+                        + sourceTypeNote(mimeType));
                 return;
             }
 
@@ -105,7 +108,8 @@ public class MainActivity extends AppCompatActivity {
             File copied = FileUtils.copyToCache(this, uri, targetName);
             if (!FileUtils.isApkFile(copied)) {
                 FileUtils.deleteQuietly(copied);
-                finishFailure(generation, getString(R.string.invalid_apk_content, targetName));
+                finishFailure(generation, getString(R.string.invalid_apk_content, targetName)
+                        + sourceTypeNote(mimeType));
                 return;
             }
 
@@ -119,7 +123,8 @@ public class MainActivity extends AppCompatActivity {
                 apkFile = readyFile;
                 tvFileName.setText(getString(R.string.file_name_prefix, shownName));
                 stopProcessing();
-                showStatus(needRename ? R.string.file_renamed : R.string.file_ready);
+                showStatus(getString(needRename ? R.string.file_renamed : R.string.file_ready)
+                        + sourceTypeNote(mimeType));
                 btnInstall.setEnabled(true);
             });
         } catch (IOException | RuntimeException e) {
@@ -131,6 +136,14 @@ public class MainActivity extends AppCompatActivity {
 
     private String displayNameOrUnknown(String fileName) {
         return fileName == null || fileName.isEmpty() ? getString(R.string.unknown_name) : fileName;
+    }
+
+    /** 诊断用后缀：把来源 Intent 的 MIME 显示出来，方便确认「打开方式」到底传了什么类型。 */
+    private String sourceTypeNote(String mimeType) {
+        if (!SHOW_SOURCE_TYPE) {
+            return "";
+        }
+        return getString(R.string.source_type_suffix, mimeType == null ? "无（type 为 null）" : mimeType);
     }
 
     private void startProcessing() {

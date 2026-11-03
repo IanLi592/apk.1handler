@@ -24,14 +24,34 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
-            <!-- 处理APK文件打开 -->
+            <!-- 处理APK文件打开：mimeType 必须与 scheme 成对声明，否则带 URI 的 Intent 匹配不上 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="application/vnd.android.package-archive"/>
+                <data android:scheme="content" android:mimeType="application/vnd.android.package-archive"/>
+                <data android:scheme="file" android:mimeType="application/vnd.android.package-archive"/>
             </intent-filter>
 
-            <!-- 处理通用文件类型 -->
+            <!-- 微信对 .apk.1 这类扩展名解析不出 MIME，会带 octet-stream 之类的类型；
+                 只声明 scheme 而不声明 mimeType 的过滤器匹配不到任何带类型的 Intent
+                 （AOSP IntentFilter.matchData: 没有 mimeType 时只匹配 type==null），
+                 所以这里必须 scheme 与 mimeType 成对出现。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content" android:mimeType="application/octet-stream"/>
+                <data android:scheme="file" android:mimeType="application/octet-stream"/>
+            </intent-filter>
+
+            <!-- 兜底：来源给了别的类型（含 */*）也要能被选中，应用内部再做 APK 校验 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content" android:mimeType="*/*"/>
+                <data android:scheme="file" android:mimeType="*/*"/>
+            </intent-filter>
+
+            <!-- 处理不带类型的文件打开请求（type==null 时上面两条都不会命中） -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
