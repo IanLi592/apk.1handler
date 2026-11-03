@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK安装助手</string>
+
+    <!-- 界面静态文案 -->
+    <string name="select_apk_file">请选择要安装的APK文件</string>
+    <string name="ready">就绪</string>
+    <string name="install">安装</string>
+    <string name="usage_guide">使用说明：\n1. 在微信中打开APK文件\n2. 选择“打开方式” → 本应用\n3. 点击安装按钮\n\n应用只处理 .apk 与微信改名产生的 .apk.1，副本仅写入应用自己的缓存目录。</string>
+
+    <!-- 处理过程状态 -->
+    <string name="file_processing">正在处理文件…</string>
+    <string name="file_name_prefix">文件名: %1$s</string>
+    <string name="file_renamed">已去掉 .1 后缀，点击“安装”继续</string>
+    <string name="file_ready">文件已就绪，点击“安装”继续</string>
+
+    <!-- 错误与后续动作提示 -->
+    <string name="not_apk_file">这个文件不是 APK（%1$s），本应用只处理 .apk 或 .apk.1</string>
+    <string name="unknown_name">文件名未知</string>
+    <string name="invalid_apk_content">文件内容不是有效的 APK（%1$s），可能下载不完整或已被改名</string>
+    <string name="processing_failed_detail">处理文件失败：%1$s</string>
+    <string name="file_not_exist">APK 临时副本已不存在，请回到微信重新打开该文件</string>
+    <string name="grant_install_permission">请在设置中允许“安装未知应用”，返回后会自动继续</string>
+    <string name="install_permission_not_granted">未授予安装权限，点击“安装”可以再试一次</string>
+    <string name="install_settings_page_missing">系统里没有“安装未知应用”设置页，请手动到设置中开启后重试</string>
+    <string name="handled_to_installer">已交给系统安装器，安装完成前不要清除本应用数据</string>
+    <string name="no_installer_found">系统里没有可解析 APK 的安装器</string>
+    <string name="cannot_share_file">无法把文件共享给安装器：%1$s</string>
+    <string name="cannot_install_detail">无法安装APK文件：%1$s</string>
+</resources>

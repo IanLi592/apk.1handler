@@ -1,0 +1,31 @@
+# IDE
+/.idea/
+*.iml
+
+# Claude
+.claude/
+
+# Gradle 构建产物与本地缓存
+.gradle/
+build/
+.cxx/
+.externalNativeBuild/
+.kotlin/
+/captures/
+
+# Gradle daemon / JVM 崩溃与内存转储，会落在项目根目录
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# 本机 Android SDK 绝对路径，换机器就失效，不能入库
+local.properties
+
+# 改动前的源码快照（回滚用）
+/.backup/
+
+# 系统与编辑器噪声
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
