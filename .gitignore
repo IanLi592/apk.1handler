@@ -21,6 +21,11 @@ replay_pid*.log
 # 本机 Android SDK 绝对路径，换机器就失效，不能入库
 local.properties
 
+# 真机手测的临时产物：根目录的 debug APK、以及构造的 .apk.1 / .txt.1 打开方式测试输入
+# （build/ 里的正式产物已被忽略，这里只管拖到项目根目录做手测的那些）
+/*.apk
+/*.1
+
 # 改动前的源码快照（回滚用）
 /.backup/
 
